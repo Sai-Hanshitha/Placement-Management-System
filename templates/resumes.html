@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Manager</title>
+</head>
+<body>
+
+<h1>Resume Manager</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input type="file"
+           name="resume"
+           accept=".pdf"
+           required>
+
+    <button type="submit">
+        Upload Resume
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Uploaded Resumes</h2>
+
+{% for resume in resumes %}
+
+<p>
+    <a href="{{ url_for('static',
+        filename='uploads/resumes/' + resume[1]) }}"
+       target="_blank">
+
+        {{ resume[1] }}
+
+    </a>
+</p>
+
+{% endfor %}
+
+</body>
+</html>

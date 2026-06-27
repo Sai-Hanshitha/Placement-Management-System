@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Companies</title>
+</head>
+<body>
+
+<h1>Add Company</h1>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="company_name"
+        placeholder="Company Name"
+        required>
+
+    <br><br>
+
+    <input
+        type="text"
+        name="role"
+        placeholder="Role"
+        required>
+
+    <br><br>
+
+    <input
+        type="number"
+        step="0.1"
+        name="package"
+        placeholder="Package (LPA)"
+        required>
+
+    <br><br>
+
+    <input
+        type="text"
+        name="eligibility"
+        placeholder="Eligibility"
+        required>
+
+    <br><br>
+
+    <input
+        type="date"
+        name="deadline"
+        required>
+
+    <br><br>
+
+    <button type="submit">
+        Add Company
+    </button>
+
+</form>
+
+<hr>
+
+<h2>All Companies</h2>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Company"
+        value="{{ request.args.get('search', '') }}">
+
+    <br><br>
+
+    <input
+        type="number"
+        step="0.1"
+        name="package"
+        placeholder="Minimum Package"
+        value="{{ request.args.get('package', '') }}">
+
+    <br><br>
+
+    <input
+        type="text"
+        name="eligibility"
+        placeholder="Eligibility (e.g. CGPA 7+)"
+        value="{{ request.args.get('eligibility', '') }}">
+
+    <br><br>
+
+    <input
+    type="date"
+    name="deadline"
+    value="{{ request.args.get('deadline', '') }}">
+
+    <br><br>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Package</th>
+        <th>Eligibility</th>
+        <th>Deadline</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for company in companies %}
+
+    <tr>
+
+        <td>{{ company[0] }}</td>
+        <td>{{ company[1] }}</td>
+        <td>{{ company[2] }}</td>
+        <td>{{ company[3] }}</td>
+        <td>{{ company[4] }}</td>
+        <td>{{ company[5] }}</td>
+
+        <td>
+
+            <a href="/edit_company/{{ company[0] }}">
+                <button type="button">
+                    Edit
+                </button>
+            </a>
+
+            <a href="/delete_company/{{ company[0] }}">
+                <button type="button">
+                    Delete
+                </button>
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<h1>Welcome {{ name }}</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>Total Applications</h2>
+        <p>{{ total_applications }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Interviews Scheduled</h2>
+        <p>{{ interviews }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Offers Received</h2>
+        <p>{{ offers }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Rejections</h2>
+        <p>{{ rejections }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

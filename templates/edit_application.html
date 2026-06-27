@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application</title>
+</head>
+<body>
+
+<h1>Edit Application</h1>
+
+<form method="POST">
+
+    <label>Company:</label>
+
+    <select name="company_id">
+
+        {% for company in companies %}
+
+        <option value="{{ company[0] }}"
+        {% if company[0] == application[1] %}
+            selected
+        {% endif %}
+        >
+            {{ company[1] }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Status:</label>
+
+    <select name="status">
+
+        <option value="Applied"
+        {% if application[2]=="Applied" %}selected{% endif %}>
+        Applied
+        </option>
+
+        <option value="Interview Scheduled"
+        {% if application[2]=="Interview Scheduled" %}selected{% endif %}>
+        Interview Scheduled
+        </option>
+
+        <option value="Selected"
+        {% if application[2]=="Selected" %}selected{% endif %}>
+        Selected
+        </option>
+
+        <option value="Rejected"
+        {% if application[2]=="Rejected" %}selected{% endif %}>
+        Rejected
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Applied Date:</label>
+
+    <input
+        type="date"
+        name="applied_date"
+        value="{{ application[3] }}">
+
+    <br><br>
+
+    <button type="submit">
+        Update Application
+    </button>
+
+</form>
+
+</body>
+</html>

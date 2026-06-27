@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<h1>Placement Analytics</h1>
+
+<p>Total Companies: {{ total_companies }}</p>
+<p>Total Applications: {{ total_applications }}</p>
+<p>Total Interviews: {{ total_interviews }}</p>
+<p>Offers Received: {{ offers }}</p>
+<p>Rejections: {{ rejections }}</p>
+
+<hr>
+
+<h2>Application Status Distribution</h2>
+
+<canvas id="myChart" width="400" height="200"></canvas>
+
+<script>
+
+const labels = {{ labels|tojson }};
+const data = {{ values|tojson }};
+
+new Chart(
+    document.getElementById('myChart'),
+    {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data
+            }]
+        }
+    }
+);
+
+</script>
+<hr>
+
+<h2>Applications Per Month</h2>
+
+<canvas id="barChart" width="400" height="200"></canvas>
+
+<script>
+
+const monthLabels = {{ month_labels|tojson }};
+const monthValues = {{ month_values|tojson }};
+
+new Chart(
+    document.getElementById('barChart'),
+    {
+        type: 'bar',
+        data: {
+            labels: monthLabels,
+            datasets: [{
+                label: 'Applications',
+                data: monthValues
+            }]
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>

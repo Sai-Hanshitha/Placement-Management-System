@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes</title>
+</head>
+<body>
+
+<h1>Notes Section</h1>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Note Title"
+        required
+    >
+
+    <br><br>
+
+    <textarea
+        name="content"
+        rows="6"
+        cols="50"
+        placeholder="Write your note here..."
+        required
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Save Note
+    </button>
+
+</form>
+
+<hr>
+
+<h2>All Notes</h2>
+
+{% for note in notes %}
+
+<h3>{{ note[2] }}</h3>
+
+<p>{{ note[3] }}</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

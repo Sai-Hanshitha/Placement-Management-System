@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Tracker</title>
+</head>
+<body>
+
+<h1>Application Tracker</h1>
+
+<form method="POST">
+
+    <label>Company:</label>
+    <select name="company_id" required>
+
+        {% for company in companies %}
+
+        <option value="{{ company[0] }}">
+            {{ company[1] }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Status:</label>
+
+    <select name="status">
+
+        <option>Applied</option>
+        <option>OA Scheduled</option>
+        <option>OA Cleared</option>
+        <option>Interview Scheduled</option>
+        <option>Interview Cleared</option>
+        <option>Selected</option>
+        <option>Rejected</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Applied Date:</label>
+
+    <input type="date" name="applied_date">
+
+    <br><br>
+
+    <button type="submit">
+        Save Application
+    </button>
+
+</form>
+
+<hr>
+
+<h2>All Applications</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Company</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Actions</th>
+</tr>
+
+{% for app in applications %}
+
+<tr>
+    <td>{{ app[0] }}</td>
+    <td>{{ app[1] }}</td>
+    <td>{{ app[2] }}</td>
+    <td>{{ app[3] }}</td>
+    <td>
+        <a href="/delete_application/{{ app[0] }}">
+            <button type="button">Delete</button>
+        </a>
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

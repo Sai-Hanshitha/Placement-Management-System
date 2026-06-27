@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Scheduler</title>
+</head>
+<body>
+
+<h1>Interview Scheduler</h1>
+
+<form method="POST">
+
+    <input type="text"
+           name="company_name"
+           placeholder="Company Name"
+           required>
+
+    <br><br>
+
+    <select name="round_type">
+
+        <option value="OA">Online Assessment</option>
+
+        <option value="Technical">
+            Technical Round
+        </option>
+
+        <option value="HR">
+            HR Round
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <input type="date"
+           name="interview_date"
+           required>
+
+    <br><br>
+
+    <input type="time"
+           name="interview_time"
+           required>
+
+    <br><br>
+
+    <button type="submit">
+        Schedule Interview
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Upcoming Interviews</h2>
+
+{% for interview in interviews %}
+
+<p>
+<b>{{ interview[1] }}</b>
+|
+{{ interview[2] }}
+|
+{{ interview[3] }}
+|
+{{ interview[4] }}
+</p>
+
+{% endfor %}
+
+</body>
+</html>

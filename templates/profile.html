@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile</title>
+</head>
+<body>
+
+<h1>Student Profile</h1>
+
+<form method="POST">
+
+    <input type="text" name="full_name" placeholder="Full Name"><br><br>
+
+    <input type="text" name="roll_number" placeholder="Roll Number"><br><br>
+
+    <input type="text" name="department" placeholder="Department"><br><br>
+
+    <input type="number" name="year" placeholder="Year"><br><br>
+
+    <input type="number" step="0.01" name="cgpa" placeholder="CGPA"><br><br>
+
+    <input type="text" name="skills" placeholder="Skills"><br><br>
+
+    <input type="text" name="phone" placeholder="Phone Number"><br><br>
+
+    <input type="email" name="email" placeholder="Email"><br><br>
+
+    <input type="text" name="github" placeholder="GitHub Link"><br><br>
+
+    <input type="text" name="linkedin" placeholder="LinkedIn Link"><br><br>
+
+    <button type="submit">Save Profile</button>
+
+</form>
+
+<hr>
+
+<h2>My Profile</h2>
+
+{% if profile %}
+
+<p><b>Name:</b> {{ profile[2] }}</p>
+<p><b>Roll No:</b> {{ profile[3] }}</p>
+<p><b>Department:</b> {{ profile[4] }}</p>
+<p><b>Year:</b> {{ profile[5] }}</p>
+<p><b>CGPA:</b> {{ profile[6] }}</p>
+<p><b>Skills:</b> {{ profile[7] }}</p>
+<p><b>Phone:</b> {{ profile[8] }}</p>
+<p><b>Email:</b> {{ profile[9] }}</p>
+<p><b>GitHub:</b> {{ profile[10] }}</p>
+<p><b>LinkedIn:</b> {{ profile[11] }}</p>
+
+{% endif %}
+
+</body>
+</html>
