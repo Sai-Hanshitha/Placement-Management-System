@@ -1,8 +1,8 @@
 import smtplib
 from email.message import EmailMessage
 
-EMAIL_ADDRESS = "baddalasaihanshitha@gmail.com"
-EMAIL_PASSWORD = "utbt bxdk zyfg yrlf"
+EMAIL_ADDRESS = "yourgmail@gmail.com"
+EMAIL_PASSWORD = "YOUR_APP_PASSWORD""
 
 msg = EmailMessage()
 msg["Subject"] = "Placement Reminder"
